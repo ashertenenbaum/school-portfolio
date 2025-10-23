@@ -1,0 +1,358 @@
+/* mac-style.css */
+
+html.macos-theme #taskbar {
+    height: 24px;
+    top: 0;
+    bottom: auto;
+    border-top: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    justify-content: flex-start; /* Align items to the start */
+    align-items: center;
+    padding: 0 5px;
+    gap: 15px; /* Gap between main taskbar sections */
+}
+
+html.macos-theme #system-tray {
+    display: flex;
+    gap: 15px; /* Increased space between system tray icons */
+    margin-left: auto; /* Push system tray and clock to the right */
+}
+
+html.macos-theme #apple-logo {
+    display: block;
+    cursor: pointer;
+}
+
+html.macos-theme #apple-logo img {
+    width: 9px; /* Smaller Apple logo */
+    height: 9px; /* Smaller Apple logo */
+    vertical-align: middle;
+    padding: 4px; /* Smaller padding for highlight */
+}
+
+#launchpad-search {
+    display: none; /* Hidden by default, shown in macos-theme */
+}
+
+html.macos-theme #launchpad-search {
+    display: block;
+    width: 250px;
+    padding: 8px 12px;
+    margin-bottom: 40px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+html.macos-theme #launchpad-search:focus {
+    box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.8);
+}
+
+html.macos-theme #launchpad-search::placeholder {
+    color: #ccc;
+}
+
+html.macos-theme #start-menu.mac-style #theme-switcher {
+    margin-top: auto; /* Push to the bottom */
+}
+
+html.macos-theme #start-menu.mac-style #theme-switcher label {
+    color: white;
+}
+
+#apple-menu {
+    position: absolute;
+    top: 25px;
+    left: 5px;
+    background-color: rgba(240, 240, 240, 0.8);
+    backdrop-filter: blur(15px);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    padding: 3px;
+    z-index: 4000;
+    border: 1px solid rgba(0,0,0,0.1);
+    font-size: 12px; /* Smaller font size for menu items */
+}
+
+#apple-menu #theme-switcher {
+    padding: 2px 5px; /* Reduced padding */
+    color: #333;
+}
+
+#launchpad-search {
+    display: none; /* Hidden by default, shown in macos-theme */
+}
+
+html.macos-theme #launchpad-search {
+    display: block;
+    width: 250px;
+    padding: 8px 12px;
+    margin-bottom: 40px;
+    border-radius: 15px;
+    border: 1px solid #555;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 16px;
+}
+
+html.macos-theme #launchpad-search::placeholder {
+    color: #ccc;
+}
+
+html.macos-theme #start-menu.mac-style #start-menu-apps {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Center items horizontally */
+    align-items: center; /* Center items vertically within the flex line */
+    gap: 30px; /* Keep gap for spacing between items */
+    padding: 0 40px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+html.macos-theme #taskbar-clock {
+    font-size: 12px;
+}
+
+html.macos-theme #system-tray {
+    right: 100px;
+}
+
+html.macos-theme #system-tray img[alt="Battery"] {
+    display: none;
+}
+
+/* --- macOS Launchpad Specific Styles --- */
+html.macos-theme #start-menu.mac-style {
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+html.macos-theme #start-menu.mac-style #macos-launchpad-close-button {
+    display: flex;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+}
+
+html.macos-theme #start-menu.mac-style #macos-launchpad-close-button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+html.macos-theme #start-menu.mac-style #start-menu-apps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 30px;
+    padding: 40px;
+    width: 80%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+html.macos-theme #start-menu.mac-style .start-menu-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+html.macos-theme #start-menu.mac-style .start-menu-icon img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+html.macos-theme #start-menu.mac-style .start-menu-icon span {
+    font-size: 14px;
+}
+
+html.macos-theme #start-menu.mac-style #theme-switcher {
+    margin-top: 20px;
+}
+
+html.macos-theme .desktop-icon {
+    display: none;
+}
+
+#dock {
+    display: none;
+}
+
+html.macos-theme #dock {
+    display: flex;
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 5px;
+    z-index: 2001;
+}
+
+.dock-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 5px;
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.dock-icon span {
+    display: none;
+}
+
+html.macos-theme .dock-icon:hover {
+    transform: scale(1.5) translateY(-10px);
+}
+
+html.macos-theme .dock-icon img {
+    width: 100%;
+    height: 100%;
+}
+
+/* macOS Widgets */
+html.macos-theme #macos-widgets {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 50px; /* Below the taskbar */
+    right: 20px;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.macos-widget {
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 15px;
+    color: white;
+    font-family: 'SF Pro Display', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+    width: 250px; /* Small width */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#stocks-widget {
+    background-color: rgba(0, 0, 0, 0.6); /* Black translucent background for stocks */
+}
+
+#weather-widget {
+    background-color: rgba(100, 150, 255, 0.2); /* Light blue translucent background for weather */
+}
+
+.macos-widget .widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.macos-widget .widget-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.macos-widget .widget-location {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.macos-widget .widget-content {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Weather Widget Specific */
+#weather-widget .widget-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#weather-widget .weather-temp {
+    font-size: 48px;
+    font-weight: light;
+}
+
+#weather-widget .weather-condition {
+    font-size: 16px;
+    opacity: 0.8;
+    text-align: right;
+}
+
+#weather-widget .weather-icon {
+    width: 50px;
+    height: 50px;
+    filter: invert(100%); /* Make icon white */
+}
+
+/* Stocks Widget Specific */
+.stock-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stock-item:last-child {
+    border-bottom: none;
+}
+
+.stock-symbol {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.stock-price {
+    font-size: 16px;
+}
+
+.stock-change {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.stock-change.positive {
+    color: #34C759; /* Green */
+}
+
+.stock-change.negative {
+    color: #FF3B30; /* Red */
+}

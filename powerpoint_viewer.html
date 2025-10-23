@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerPoint Viewer</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #333;
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #slide-container {
+            width: 80%;
+            height: 80%;
+            background-color: #fff;
+            color: #000;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #slide-content {
+            padding: 20px;
+            text-align: center;
+        }
+        #navigation {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="slide-container">
+        <div id="slide-content">
+            <h1>Slide 1</h1>
+            <p>This is the first slide. Please provide the content for the slides.</p>
+        </div>
+    </div>
+    <div id="navigation">
+        <button id="prev-slide">Previous</button>
+        <button id="next-slide">Next</button>
+    </div>
+
+    <script>
+        const slides = [
+            {
+                title: "Slide 1",
+                content: "This is the first slide. Please provide the content for the slides."
+            },
+            {
+                title: "Slide 2",
+                content: "This is the second slide. Please provide the content for the slides."
+            }
+        ];
+
+        let currentSlide = 0;
+
+        const slideContent = document.getElementById('slide-content');
+        const prevButton = document.getElementById('prev-slide');
+        const nextButton = document.getElementById('next-slide');
+
+        function renderSlide() {
+            slideContent.innerHTML = `<h1>${slides[currentSlide].title}</h1><p>${slides[currentSlide].content}</p>`;
+        }
+
+        prevButton.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                renderSlide();
+            }
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                renderSlide();
+            }
+        });
+
+        renderSlide();
+    </script>
+</body>
+</html>

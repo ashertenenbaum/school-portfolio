@@ -1,0 +1,449 @@
+body, img {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+input, select, textarea {
+    user-select: auto;
+    -webkit-user-select: auto;
+    -moz-user-select: auto;
+    -ms-user-select: auto;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#desktop {
+    height: 100vh;
+    background: url('background.png') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    overflow: hidden;
+}
+
+.desktop-icon {
+    position: absolute;
+    width: 90px;
+    height: 100px;
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+    cursor: pointer;
+    padding: 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.desktop-icon:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.desktop-icon img {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 5px;
+    user-select: none;
+}
+
+.desktop-icon span {
+    display: block;
+    font-size: 12px;
+    user-select: none;
+}
+
+.desktop-icon.selected {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px dotted #fff;
+}
+
+#selection-box {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    background-color: rgba(255, 255, 255, 0.2);
+    z-index: 1000;
+}
+
+#taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    background-color: rgba(30, 30, 30, 0.8);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    color: #fff;
+}
+
+.taskbar-item img {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 5px;
+    user-select: none;
+}
+
+.taskbar-item img:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.window {
+    position: absolute;
+    top: 100px;
+    left: 100px;
+    width: 500px;
+    height: 350px;
+    background-color: #2d2d2d;
+    border: 1px solid #555;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    min-width: 250px;
+    min-height: 200px;
+    border-radius: 10px;
+    overflow: hidden;
+    color: #fff;
+}
+
+.title-bar {
+    background-color: #1e1e1e;
+    color: #fff;
+    padding: 8px 12px;
+    cursor: move;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 32px;
+}
+
+.title-bar-controls {
+    display: flex;
+}
+
+.close-button {
+    background: #ff5f57;
+    border: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    color: transparent;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+.content {
+    padding: 15px;
+    flex-grow: 1;
+    overflow: auto;
+    background-color: #2d2d2d;
+}
+
+/* --- Base Start Menu / Launchpad Styles --- */
+#apple-logo {
+    display: none;
+}
+
+#start-menu {
+    position: fixed;
+    display: none; /* Hidden by default */
+    z-index: 3000;
+}
+
+#page-switcher {
+    display: none;
+}
+
+#start-menu.visible {
+    display: flex;
+}
+
+.start-menu-icon {
+    cursor: pointer;
+}
+
+/* --- Windows Start Menu Specific Styles --- */
+#start-menu.win-style {
+    bottom: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 520px; /* Slightly wider */
+    height: 600px;
+    background-color: rgba(30, 30, 30, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+#launchpad-search {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    border: 1px solid #555;
+    background-color: #333;
+    color: white;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#launchpad-search::placeholder {
+    color: #aaa;
+}
+
+#start-menu.win-style #start-menu-apps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    overflow-y: auto;
+    height: 100%;
+}
+
+#start-menu.win-style .start-menu-icon {
+    width: 90px;
+    height: 100px;
+    text-align: center;
+    color: white;
+    padding: 8px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#start-menu.win-style .start-menu-icon:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#start-menu.win-style #theme-switcher {
+    margin-top: auto; /* Pushes to the bottom */
+    padding-top: 20px;
+    text-align: center;
+}
+
+#start-menu.win-style #theme-switcher {
+    margin-top: auto; /* Pushes to the bottom */
+    padding-top: 20px;
+    text-align: center;
+    color: white;
+}
+
+#theme-switcher select {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background-color: #333;
+    color: white;
+}
+
+#taskbar-clock {
+    position: absolute;
+    right: 15px;
+    font-size: 12px;
+    text-align: right;
+    color: #fff;
+}
+
+#system-tray {
+    position: absolute;
+    right: 100px; /* Position to the left of the clock */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#system-tray img {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+#ubuntu-start-menu-close-button {
+    display: none !important;
+}
+
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-screen img {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+}
+
+.progress-bar-container {
+    width: 200px;
+    height: 5px;
+    background-color: #333;
+    border-radius: 5px;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    background-color: #fff;
+    border-radius: 5px;
+    transition: width 2.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.loading-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-dots div {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background-color: #fff;
+    border-radius: 50%;
+    animation: loading-dots 1.4s infinite ease-in-out both;
+}
+
+.loading-dots div:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots div:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes loading-dots {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1.0);
+    }
+}
+
+#start-menu.win-style .start-menu-icon img {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 5px;
+}
+
+.new-tab-button {
+    background: #28a745;
+    border: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    color: transparent;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+.window .content iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.iframe-container {
+    overflow: hidden;
+}
+
+.image-gallery {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.gallery-image {
+    width: 100px;
+    height: 100px;
+    cursor: pointer;
+    object-fit: cover;
+    border: 2px solid #555;
+    border-radius: 5px;
+}
+
+.gallery-video {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #555;
+    border-radius: 5px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 4000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.9);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    max-height: 80vh;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.styled-button {
+    display: inline-block;
+    padding: 10px 15px;
+    margin-top: 15px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.styled-button:hover {
+    background-color: #218838;
+}
+
+#evaluation-window {
+    width: 1000px;
+    height: 550px;
+}

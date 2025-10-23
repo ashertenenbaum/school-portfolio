@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 11 Desktop</title>
+    <style>
+        body {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out, filter 0.5s ease-in-out;
+            filter: blur(5px);
+            background-color: #000;
+        }
+        body.loaded {
+            opacity: 1;
+            filter: blur(0);
+        }
+    </style>
+    <script>
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'macos') {
+            document.documentElement.classList.add('macos-theme');
+        }
+    </script>
+    <link rel="stylesheet" href="style.css" id="theme-stylesheet">
+    <link rel="stylesheet" href="mac-style.css" id="mac-theme-stylesheet" disabled>
+    <link rel="stylesheet" href="ubuntu-style.css" id="ubuntu-theme-stylesheet" disabled>
+</head>
+<body>
+    <div id="ubuntu-top-bar" style="display: none;">
+        <div id="ubuntu-clock"></div>
+    </div>
+    <div id="desktop">
+        <div class="desktop-icon" data-app="old-website">
+            <img src="oldwebsite.png" alt="Old Website">
+            <span>Old Website</span>
+        </div>
+        <div class="desktop-icon" data-app="3d-modelling">
+            <img src="blender.png" alt="3D Modelling" style="object-fit: contain;">
+            <span>3D Modelling</span>
+        </div>
+        <div class="desktop-icon" data-app="evaluation">
+            <img src="evaluation.png" alt="Evaluation">
+            <span>Evaluation</span>
+        </div>
+        <div class="desktop-icon" data-app="arduino">
+            <img src="arduino.png" alt="Arduino">
+            <span>Arduino</span>
+        </div>
+
+        <div id="selection-box"></div>
+
+        <div id="macos-widgets" style="display: none;">
+            <div id="weather-widget" class="macos-widget">
+                <div class="widget-header">
+                    <span class="widget-title">Weather</span>
+                    <span class="widget-location">Auckland, NZ</span>
+                </div>
+                <div class="widget-content">
+                    <div class="weather-temp">18°C</div>
+                    <div class="weather-condition">Partly Cloudy</div>
+                    <img src="https://img.icons8.com/ios-filled/50/ffffff/partly-cloudy-day.png" alt="Partly Cloudy" class="weather-icon">
+                </div>
+            </div>
+            <div id="stocks-widget" class="macos-widget">
+                <div class="widget-header">
+                    <span class="widget-title">Stocks</span>
+                </div>
+                <div class="widget-content">
+                    <div class="stock-item">
+                        <span class="stock-symbol">AAPL</span>
+                        <span class="stock-price">$175.00</span>
+                        <span class="stock-change positive">+1.25%</span>
+                    </div>
+                    <div class="stock-item">
+                        <span class="stock-symbol">GOOG</span>
+                        <span class="stock-price">$140.20</span>
+                        <span class="stock-change negative">-0.50%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="taskbar">
+        <div id="apple-logo" class="taskbar-item">
+            <img src="https://img.icons8.com/ios-filled/50/ffffff/mac-os.png" alt="Apple" style="width: 20px; height: 20px;">
+        </div>
+        <div id="system-tray">
+            <img src="https://img.icons8.com/ios-glyphs/30/ffffff/wifi--v1.png" alt="Wifi">
+            <img src="https://img.icons8.com/ios-glyphs/30/ffffff/medium-volume.png" alt="Sound">
+            <img src="https://img.icons8.com/ios-glyphs/30/ffffff/full-battery.png" alt="Battery">
+        </div>
+        <div id="taskbar-clock"></div>
+        <div class="taskbar-item" id="start-button">
+            <img src="https://img.icons8.com/fluency/48/000000/windows-11.png" alt="Start">
+        </div>
+    </div>
+
+    <div id="dock"></div>
+
+    <div id="start-menu" style="display: none;">
+        <div id="ubuntu-start-menu-close-button">X</div>
+        <input type="search" id="launchpad-search" placeholder="Search" />
+        <div id="start-menu-apps"></div>
+        <div id="page-switcher">
+            <span>•</span><span>•</span>
+        </div>
+        <div id="theme-switcher">
+            <label for="theme-select">Theme:</label>
+            <select id="theme-select">
+                <option value="windows">Windows</option>
+                <option value="macos">macOS</option>
+                <option value="ubuntu">Ubuntu</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="about-window" class="window" style="display: none;">
+        <div class="title-bar">
+            <span class="title">About Me</span>
+            <div class="title-bar-controls">
+                <button class="close-button">X</button>
+            </div>
+        </div>
+        <div class="content">
+            <h2>About Me</h2>
+            <p>This is a placeholder for your bio.</p>
+        </div>
+    </div>
+
+    <div id="3d-modelling-window" class="window" style="display: none; height: 455px;">
+        <div class="title-bar">
+            <span class="title">3D Modelling</span>
+            <div class="title-bar-controls">
+                <button class="close-button">X</button>
+            </div>
+        </div>
+        <div class="content">
+            <h2>3D Modelling</h2>
+            <p>This project is about creating a small rock golem in blender and making a short animation of it exploding into chunks. This project will show modelling, texturing, and simple animation skills.The goal is to learn modelling techniques, try different tools, record the steps I took to build it and explain why I did what I did.</p>
+            <div class="image-gallery">
+                <img src="3dmodel1.png" alt="3D Model Image 1" class="gallery-image">
+                <img src="3dmodel2.png" alt="3D Model Image 2" class="gallery-image">
+                <video src="3dmodel3.mp4" alt="3D Model Video 3" class="gallery-video" controls></video>
+            </div>
+            <a href="3dmodel.pptx" class="styled-button" download>Download Powerpoint</a>
+        </div>
+    </div>
+
+    <div id="evaluation-window" class="window" style="display: none;">
+        <div class="title-bar">
+            <span class="title">Evaluation</span>
+            <div class="title-bar-controls">
+                <button class="close-button">X</button>
+            </div>
+        </div>
+        <div class="content">
+            <h2>Evaluation</h2>
+            <p>This is my final portfolio website for the term 4 Digital Technology assessment. This website is designed to look and feel like a operating systems desktop that you can interact with. It has a start menu, a taskbar, a dock, and a launchpad. I built it using HTML, CSS and JS and using the tools Cursor and Gemini CLI.  </p>
+            <br>
+            <p>In this portfolio, I have included a 3D modelling project, an arduino project, and my old website. The hardest part of this was getitng the multiple different OS themes to work together. I solved this by building a shared layout and swapping the theme variables. I also tested the acessability by checking the contrast ratio of my website. I got 13.77:1 as seen below. In the future, I would work on getting more user feedback from classmates to improve my website even more, aswell as testing my website on other devices. Overall, i am proud of how it turned out and I have learned alot about web development, arduino, and 3D modelling. </p>
+            <img src="colourcontrast.png" alt="Colour Contrast" class="gallery-image">
+        </div>
+    </div>
+
+    <div id="arduino-window" class="window" style="display: none; height: 500px;">
+        <div class="title-bar">
+            <span class="title">Arduino Project</span>
+            <div class="title-bar-controls">
+                <button class="close-button">X</button>
+            </div>
+        </div>
+        <div class="content">
+            <h2>Arduino Project</h2>
+            <p>This project is a focus lighting system with NeoPixels controlled by a button on an arduino. It has three lighting modes: Unfocused (red), Neutral (white), and Focus (white) mode with a 15-minute timer that changes to green when the timer is up. The project has smooth colour transitions, button debouncing and EEPROM memory (to remember the last mode after the power is turned off).</p>
+            <div class="image-gallery">
+                <img src="arduino1.png" alt="Arduino Project Image 1" class="gallery-image">
+                <img src="arduino2.png" alt="Arduino Project Image 2" class="gallery-image">
+                <img src="arduino3.png" alt="Arduino Project Image 3" class="gallery-image">
+            </div>
+            <a href="arduino_powerpoint.pptx" class="styled-button" download>Download Powerpoint</a>
+        </div>
+    </div>
+
+    <div id="image-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-image">
+        <video class="modal-content" id="modal-video" controls style="display: none;"></video>
+    </div>
+
+    <div id="old-website-window" class="window" style="display: none; width: 800px; height: 400px;">
+        <div class="title-bar">
+            <span class="title">Old Website</span>
+            <div class="title-bar-controls">
+                <button class="new-tab-button">O</button>
+                <button class="close-button">X</button>
+            </div>
+        </div>
+        <div class="content iframe-container">
+            <iframe src="old_website/digitech_assessment/index.html" style="width: 153.85%; height: 153.85%; border: none; transform: scale(0.65); transform-origin: 0 0;"></iframe>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    <script src="script.js"></script>
+
+    <div id="apple-loading-screen" class="loading-screen" style="display: none;">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/mac-os.png" alt="Apple Logo">
+        <div class="progress-bar-container">
+            <div class="progress-bar"></div>
+        </div>
+    </div>
+
+    <div id="windows-loading-screen" class="loading-screen" style="display: none;">
+        <img src="https://img.icons8.com/fluency/48/000000/windows-11.png" alt="Windows Logo">
+        <div class="loading-dots">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+    <div id="ubuntu-loading-screen" class="loading-screen" style="display: none;">
+        <img src="ubuntu.png" alt="Ubuntu Logo" class="ubuntu-logo">
+        <div class="loading-dots">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+</body>
+</html>

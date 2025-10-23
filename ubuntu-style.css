@@ -1,0 +1,280 @@
+/* ubuntu-style.css */
+
+/* Global Ubuntu Font */
+html.ubuntu-theme body {
+    font-family: 'Ubuntu', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Desktop Icons for Ubuntu */
+html.ubuntu-theme .desktop-icon {
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+html.ubuntu-theme .desktop-icon:hover {
+    background-color: rgba(255, 255, 255, 0.05); /* Very subtle hover */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Example: Hide macOS specific elements when Ubuntu theme is active */
+html.ubuntu-theme #dock {
+    display: flex;
+    position: fixed;
+    left: 10px; /* Position on the left */
+    bottom: 10px;
+    top: auto; /* Reset top */
+    width: auto; /* Adjust width based on content */
+    height: 60px; /* Height of the dock */
+    background-color: rgba(255, 255, 255, 0.2); /* Translucent background */
+    backdrop-filter: blur(10px);
+    border-radius: 15px; /* Rounded corners */
+    padding: 5px;
+    z-index: 2001;
+    justify-content: center;
+    align-items: center;
+    gap: 5px; /* Gap between icons */
+    flex-direction: row; /* Arrange icons horizontally */
+}
+
+html.ubuntu-theme .dock-icon {
+    width: 50px;
+    height: 50px;
+    margin: 0 5px;
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+html.ubuntu-theme .dock-icon:hover {
+    transform: scale(1.2) translateY(-5px); /* macOS-like hover effect */
+}
+
+html.ubuntu-theme .loading-screen img {
+    margin-bottom: 20px;
+}
+
+html.ubuntu-theme .dock-icon img {
+    width: 100%;
+    height: 100%;
+    filter: invert(100%); /* Make icons white for dark dock */
+}
+
+html.ubuntu-theme #apple-logo {
+    display: none;
+}
+
+html.ubuntu-theme #macos-widgets {
+    display: none;
+}
+
+/* Top Bar for Ubuntu */
+html.ubuntu-theme #ubuntu-top-bar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    background-color: #202020;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    z-index: 2002;
+}
+
+html.ubuntu-theme #ubuntu-clock {
+    color: white;
+    text-align: center;
+}
+
+/* You might want to style the taskbar differently for Ubuntu */
+html.ubuntu-theme #taskbar {
+    background-color: #3c3c3c; /* Darker gray for Ubuntu taskbar */
+    border-top: none;
+    position: fixed;
+    left: 0;
+    top: 30px; /* Position below the top bar */
+    width: 60px; /* Width of the vertical taskbar */
+    height: calc(100vh - 30px); /* Full viewport height minus top bar */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.3); /* Subtle shadow for vertical bar */
+    display: flex; /* Use flexbox for vertical alignment of items */
+    flex-direction: column; /* Stack items vertically */
+    justify-content: flex-start; /* Distribute items along the column */
+    align-items: center; /* Center items horizontally */
+    padding: 10px 0; /* Remove vertical padding */
+}
+
+html.ubuntu-theme #start-button {
+    /* Ubuntu-style start button */
+    background-color: #e95420; /* Ubuntu orange */
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto; /* Push to the bottom */
+    margin-bottom: 20px; /* Move it up a bit more */
+    background-image: url('ubuntu.png'); /* Set Ubuntu logo as background */
+    background-size: 24px 24px; /* Size of the logo */
+    background-repeat: no-repeat;
+    background-position: center; /* Center the background image */
+    transition: background-color 0.2s ease-in-out;
+}
+
+html.ubuntu-theme #start-button:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+html.ubuntu-theme #start-button img {
+    display: none; /* Hide the default image */
+}
+
+html.ubuntu-theme #start-button img {
+    width: 24px;
+    height: 24px;
+    filter: invert(100%); /* Make icon white */
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style {
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    padding: 40px 0 20px;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style #start-menu-apps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 30px;
+    padding: 40px;
+    width: 80%;
+    max-height: 80vh;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style .start-menu-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style .start-menu-icon img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style .start-menu-icon span {
+    font-size: 14px;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style #launchpad-search {
+    display: block;
+    width: 250px;
+    padding: 8px 12px;
+    margin-bottom: 40px;
+    border-radius: 15px;
+    border: 1px solid #555;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 16px;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style .start-menu-icon {
+    color: white;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style .start-menu-icon img {
+    filter: none; /* Use original icon colors */
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style #theme-switcher {
+    margin-bottom: 55px;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style #page-switcher {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style #page-switcher span {
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style #theme-switcher label {
+    color: white;
+}
+
+html.ubuntu-theme #start-menu #ubuntu-start-menu-close-button {
+    display: flex;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;
+}
+
+html.ubuntu-theme #start-menu.ubuntu-style #ubuntu-start-menu-close-button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+html.ubuntu-theme #taskbar-clock {
+    display: none;
+}
+
+html.ubuntu-theme #system-tray img {
+    filter: invert(100%); /* Make system tray icons white */
+}
+
+
+
+html.ubuntu-theme .taskbar-icon {
+    width: 40px;
+    height: 40px;
+    margin: 5px 0;
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+html.ubuntu-theme .taskbar-icon:hover {
+    transform: scale(1.1);
+}
+
+html.ubuntu-theme .taskbar-icon img {
+    width: 100%;
+    height: 100%;
+}
+
+html.ubuntu-theme .taskbar-icon span {
+    display: none;
+}

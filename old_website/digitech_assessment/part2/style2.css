@@ -1,0 +1,308 @@
+
+
+
+* {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+  
+  body { font-family: sans-serif; }
+  
+  .gallery {
+    background: #EEE;
+    border-radius: 15px;
+  }
+  
+  .gallery-cell {
+    width: 100%;
+    margin-right: 10px;
+    counter-increment: gallery-cell;
+    overflow: hidden;
+  }
+  
+  .gallery-cell:before {
+    display: block;
+    text-align: center;
+    line-height: 200px;
+    font-size: 80px;
+    color: white;
+  }
+
+  .gallery-cell img {
+    max-width: 95%;
+    height: auto;
+    border-radius: 15px;
+}
+
+.flickity-button {
+    margin: 0 -100px; 
+}
+
+
+
+body {
+
+    background-color: #F2F7FF;
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+.box {
+
+    background-color: white; 
+    padding: 20px; 
+    border-radius: 20px; 
+    max-width: 620px; 
+    margin: 20px auto; 
+    text-align: center; 
+    margin-top: 65px;
+}
+
+
+img {
+    border-radius: 20px; 
+align-content: center;
+    max-width: 585px;
+    margin-top: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+
+}
+
+
+h2{
+    font-family: "Righteous", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+text-align: left;
+margin-left: 20px;
+margin-bottom: 2px;
+font-size: 35;
+}
+
+
+p {
+
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 350;
+    font-style: normal;
+    font-size: 15px;
+    text-align: left;
+    color: #7b7273;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+
+.preparation {
+    padding: 10px; 
+    border-radius: 15px; 
+    background-color:#C9DCFF; 
+    color: #465986;
+
+
+ 
+}
+.instructions {
+    border-radius: 15px; 
+    background-color:#C9DCFF; 
+    color: #7aa1fe;
+    padding-bottom: 68px;
+
+
+ 
+}
+
+h3 {
+
+    font-family: "Righteous", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-style: normal;
+    font-size: 18;
+text-align: left;
+margin-left: 20px;
+}
+
+ol {
+
+    list-style-type: disc;
+    
+}
+
+
+b {
+    font-family: "Outfit", sans-serif;
+  color: #7b7273;
+}
+
+
+.prep li {
+    font-family: "Outfit", sans-serif;
+color: #978d8e;
+margin-bottom: 10px;
+margin-left: 12px;
+text-align: left;
+text-indent: 20px;
+vertical-align: top;
+
+}
+
+.ingredients li {
+    font-family: "Outfit", sans-serif;
+color: #978d8e;
+margin-bottom: 10px;
+margin-left: -10px;
+text-align: left;
+text-indent: 20px;
+vertical-align: top;
+
+}
+
+.prep li::marker {
+    color: #465986;
+    font-size: 10px;
+}
+
+.ingredients li::marker {
+    color: #465986;
+    font-size: 10px;
+}
+
+h4 {
+    font-family: "Righteous", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+text-align: left;
+margin-bottom: 2px;
+font-size: 30;
+color: #465986;
+margin-top: 20px;
+margin-left: 15px;
+}
+
+
+hr {
+    border: none; 
+    height: 1px;  
+    background-color: #e4e4e4; 
+    margin-right: 20px;
+    margin-left: 20px;
+    margin-top: 30px;
+    margin-bottom: 25px;
+}
+
+
+.instructions {
+
+        list-style-type: decimal;
+
+        
+}
+
+.instructions li {
+    font-family: "Outfit", sans-serif;
+color: #978d8e;
+margin-bottom: 10px;
+text-align: center;
+vertical-align: top;
+padding-left: 15px;
+padding-right: 20px;
+
+
+}
+
+.instructions li::marker {
+    color: #87a8f9;
+    font-weight: 650;
+    font-size: 15px;
+
+}
+
+.instructionstitle {
+
+    text-align: center;
+}
+
+table {
+
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse; 
+}
+
+
+.text {
+
+    padding: 10px;  
+    padding-left: 30px;
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 350;
+    font-style: normal;
+    font-size: 15px;
+    text-align: left;
+    color: #7b7273;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+.value {
+
+    padding: 10px;  
+    font-family: "Outfit", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 650;
+    font-style: normal;
+    font-size: 15px;
+    text-align: left;
+    color: #87a8f9;
+    margin-bottom: 20px;
+    margin-left: 20px;
+}
+
+td {
+
+    padding: 10px;
+    text-align: left;
+    
+}
+
+tr {
+    border-bottom: 1px solid #e4e4e4;
+}
+
+tr:last-child {
+    border-bottom: none;  
+}
+
+.back {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    width: 5rem;
+    height: 3rem;
+    border-radius: 1.5rem;
+    background: #87a8f9;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    box-shadow: 0 0.25rem 0.5rem 0 gray;
+    opacity: 0.7;
+    cursor: pointer;
+  }
+  
+  .back:hover {
+    opacity: 0.8;
+  }
+  
+  .back:focus {
+    opacity: 0.9;
+  }
+  
+  .back:active {
+    opacity: 1;
+  }
+
